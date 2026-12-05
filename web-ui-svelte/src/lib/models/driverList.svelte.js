@@ -1,3 +1,5 @@
+import { toCamelKeys } from '../utils.js';
+
 export class DriverList {
 	/** @type {Record<string, DriverRecord>} */
 	#driverList = $state({});
@@ -22,7 +24,7 @@ export class DriverList {
 		const parsed = {};
 		for (const [key, driver] of Object.entries(initialData)) {
 			if (key === '_kf') continue;
-			parsed[key] = this.#normalizeDriverRecord(driver);
+			parsed[key] = this.#normalizeInitialDriverRecord(driver);
 		}
 		this.#driverList = parsed;
 	}
@@ -39,7 +41,7 @@ export class DriverList {
 				if (key === '_kf') continue;
 				updated[key] = {
 					...updated[key],
-					...this.#normalizeDriverRecord(driver)
+					...toCamelKeys(driver)
 				};
 			}
 			this.#driverList = updated;
@@ -51,7 +53,7 @@ export class DriverList {
 	 * @param {Record<string, any>} raw
 	 * @returns {DriverRecord}
 	 */
-	#normalizeDriverRecord(raw) {
+	#normalizeInitialDriverRecord(raw) {
 		return {
 			racingNumber: raw.RacingNumber || raw.racingNumber || '',
 			tla: raw.Tla || raw.tla || '',

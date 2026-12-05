@@ -24,7 +24,7 @@ export class ExtrapolatedClock {
 	 * @param {Record<string, any>} initialData
 	 */
 	initializeData(initialData) {
-		if (!initialData) return;
+		if (!initialData || typeof initialData !== 'object') return;
 		this.#clock = {
 			utc: initialData.Utc ? new SvelteDate(initialData.Utc) : new SvelteDate(),
 			remaining: initialData.Remaining || '00:00:00',
