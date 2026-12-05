@@ -20,9 +20,9 @@ export class DriverList {
 
 		/** @type {Record<string, DriverRecord>} */
 		const parsed = {};
-		for (const [num, driver] of Object.entries(initialData)) {
-			if (num === '_kf') continue;
-			parsed[num] = this.#normalizeDriverRecord(driver);
+		for (const [key, driver] of Object.entries(initialData)) {
+			if (key === '_kf') continue;
+			parsed[key] = this.#normalizeDriverRecord(driver);
 		}
 		this.#driverList = parsed;
 	}
@@ -35,10 +35,10 @@ export class DriverList {
 		if (messageContainer.category === 'DriverList' && messageContainer.message) {
 			const lines = messageContainer.message;
 			const updated = { ...this.#driverList };
-			for (const [num, driver] of Object.entries(lines)) {
-				if (num === '_kf') continue;
-				updated[num] = {
-					...updated[num],
+			for (const [key, driver] of Object.entries(lines)) {
+				if (key === '_kf') continue;
+				updated[key] = {
+					...updated[key],
 					...this.#normalizeDriverRecord(driver)
 				};
 			}
