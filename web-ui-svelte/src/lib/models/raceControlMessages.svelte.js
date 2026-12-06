@@ -106,7 +106,7 @@ export class RaceControlMessages {
 	#parseLiveRaceMessageRecord(messageContainer, element) {
 		return {
 			timestamp: element.utc
-				? new SvelteDate(element.utc)
+				? new SvelteDate(element.utc + 'Z')
 				: new SvelteDate(messageContainer.timestamp),
 			category: element.category,
 			message: element.message,
