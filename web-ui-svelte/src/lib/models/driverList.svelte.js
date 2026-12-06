@@ -1,7 +1,12 @@
 import { toCamelKeys } from '../utils.js';
 
 export class DriverList {
-	/** @type {Record<string, DriverRecord>} */
+	/**  
+	 * @typedef {Object} DriverList
+	 * @property {string} updatedTimestamp - ISO 8601 timestamp of the last update
+	 * @property {number} sessionId - Unique identifier for the current session
+	 * @property {Record<string, DriverRecord>} drivers - A record of driver data keyed by driver ID
+	*/
 	#driverList = $state({});
 
 	get driverList() {
@@ -22,11 +27,15 @@ export class DriverList {
 
 		/** @type {Record<string, DriverRecord>} */
 		const parsed = {};
-		for (const [key, driver] of Object.entries(initialData)) {
+		for (const [key, driver] of Object.entries(initialData.message)) {
 			if (key === '_kf') continue;
 			parsed[key] = this.#normalizeInitialDriverRecord(driver);
 		}
-		this.#driverList = parsed;
+		this.#driverList = { 
+			updatedTimestamp: initialData.updatedTimestamp || new Date().toISOString(),
+			sessionId: initialData.sessionId || 0, 
+			drivers: parsed 
+		};
 	}
 
 	/**
@@ -36,7 +45,7 @@ export class DriverList {
 	update(messageContainer) {
 		if (messageContainer.category === 'DriverList' && messageContainer.message) {
 			const lines = messageContainer.message;
-			const updated = { ...this.#driverList };
+			const updated = { ...this.#driverList.drivers };
 			for (const [key, driver] of Object.entries(lines)) {
 				if (key === '_kf') continue;
 				updated[key] = {
@@ -44,7 +53,7 @@ export class DriverList {
 					...toCamelKeys(driver)
 				};
 			}
-			this.#driverList = updated;
+			this.#driverList.drivers = updated;
 		}
 	}
 

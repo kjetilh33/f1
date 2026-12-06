@@ -4,6 +4,7 @@
 	import { f1LiveData } from '#lib/f1LiveData.svelte.js';
 	import SseStatus from './SseStatus.svelte';
 	import LivetimingMessages from './LivetimingMessages.svelte';
+	import DebugData from './DebugData.svelte';
 	import RaceMessageUpdates from './RaceMessageUpdates.svelte';
 	import RaceMessages from './RaceMessages.svelte';
 	import TrackStatusCurrent from './TrackStatusCurrent.svelte';
@@ -71,6 +72,12 @@
 		<TabItem title="Raw SSE Stream">
 			<div class="mt-4">
 				<LivetimingMessages />
+			</div>
+		</TabItem>
+
+		<TabItem title="Debug Data">
+			<div class="mt-4">
+				<DebugData />
 			</div>
 		</TabItem>
 	</Tabs>
