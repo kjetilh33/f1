@@ -10,9 +10,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.jboss.logging.Logger;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 @ApplicationScoped
 public class RaceControlMessageService {
@@ -29,7 +27,7 @@ public class RaceControlMessageService {
         ObjectNode root = objectMapper.createObjectNode();
         ArrayNode messages = root.putArray("messages");
 
-        Set<Integer> sessionIds = new HashSet<>();
+        SequencedSet<Integer> sessionIds = new LinkedHashSet<>();
 
         for (SessionMessage message : raceControlMessages) {
             try {
@@ -42,6 +40,9 @@ public class RaceControlMessageService {
             }
         }
 
+        int sessionId = !sessionIds.isEmpty() ? -1 : sessionIds.getFirst();
+        root.put("sessionId", sessionId);
+
         // If the results set contain more than a single session_id, flag a warning
         if (sessionIds.size() > 1) {
             LOG.warnf("The race control messages contain more than one distinct session id: %s",
@@ -50,5 +51,4 @@ public class RaceControlMessageService {
 
         return root;
     }
-
 }
