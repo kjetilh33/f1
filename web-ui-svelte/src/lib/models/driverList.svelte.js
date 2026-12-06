@@ -1,20 +1,29 @@
 import { toCamelKeys } from '../utils.js';
+import { SvelteDate } from 'svelte/reactivity';
 
 export class DriverList {
 	/**  
 	 * @typedef {Object} DriverListRecord
-	 * @property {string} updatedTimestamp - ISO 8601 timestamp of the last update
+	 * @property {SvelteDate} updatedTimestamp - ISO 8601 timestamp of the last update
 	 * @property {number} sessionId - Unique identifier for the current session
 	 * @property {Record<string, DriverRecord>} drivers - A record of driver data keyed by driver ID
 	*/
-	#driverList = $state({});
+	#driverList = $state({
+		updatedTimestamp: new SvelteDate(),
+		sessionId: 0,
+		drivers: {}
+	});
 
 	get driverList() {
 		return this.#driverList;
 	}
 
 	clear() {
-		this.#driverList = {};
+		this.#driverList = {
+			updatedTimestamp: new SvelteDate(),
+			sessionId: 0,
+			drivers: {}
+		};
 	}
 
 	/**
@@ -31,8 +40,9 @@ export class DriverList {
 			if (key === '_kf') continue;
 			parsed[key] = this.#normalizeInitialDriverRecord(driver);
 		}
+
 		this.#driverList = { 
-			updatedTimestamp: initialData.updatedTimestamp || new Date().toISOString(),
+			updatedTimestamp: new SvelteDate(initialData.updatedTimestamp) || new SvelteDate(),
 			sessionId: initialData.sessionId || 0, 
 			drivers: parsed 
 		};
@@ -45,7 +55,10 @@ export class DriverList {
 	update(messageContainer) {
 		if (messageContainer.category === 'DriverList' && messageContainer.message) {
 			const lines = messageContainer.message;
+
+			/** @type {Record<string, DriverRecord>} */
 			const updated = { ...this.#driverList.drivers };
+			
 			for (const [key, driver] of Object.entries(lines)) {
 				if (key === '_kf') continue;
 				updated[key] = {
@@ -54,6 +67,7 @@ export class DriverList {
 				};
 			}
 			this.#driverList.drivers = updated;
+			this.#driverList.updatedTimestamp.setDate(SvelteDate.now());
 		}
 	}
 
