@@ -71,7 +71,7 @@ class F1LiveData {
 	}
 
 	get leaderboard() {
-		return this.#timingDataModel.getLeaderboard(this.#driverList.driverList);
+		return this.#timingDataModel.getLeaderboard(this.#driverList.driverList.drivers);
 	}
 
 	get weatherData() {
