@@ -2,7 +2,7 @@ import { toCamelKeys } from '../utils.js';
 
 export class DriverList {
 	/**  
-	 * @typedef {Object} DriverList
+	 * @typedef {Object} DriverListRecord
 	 * @property {string} updatedTimestamp - ISO 8601 timestamp of the last update
 	 * @property {number} sessionId - Unique identifier for the current session
 	 * @property {Record<string, DriverRecord>} drivers - A record of driver data keyed by driver ID
