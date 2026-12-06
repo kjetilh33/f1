@@ -1,5 +1,6 @@
 <script>
   import JsonInspector from './JsonInspector.svelte';
+  import { SvelteDate } from 'svelte/reactivity';
 
   let { data, name = 'root', depth = 0, seen = new Set() } = $props();
 
@@ -14,6 +15,8 @@
   const getType = (val) => {
     if (val === null) return 'null';
     if (Array.isArray(val)) return 'array';
+    if (val instanceof Date) return 'date';
+    if (val instanceof SvelteDate) return 'date';
     return typeof val;
   };
 
@@ -68,6 +71,8 @@
       <span class="number">{data}</span>
     {:else if type === 'boolean'}
       <span class="boolean">{data}</span>
+    {:else if type === 'date'}
+      <span class="string">{data.toISOString()}</span>
     {:else if type === 'null'}
       <span class="null">null</span>
     {:else if type === 'undefined'}
