@@ -10,6 +10,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.jboss.logging.Logger;
 
+import java.time.Instant;
 import java.util.*;
 
 @ApplicationScoped
@@ -28,11 +29,15 @@ public class RaceControlMessageService {
         ArrayNode messages = root.putArray("messages");
 
         SequencedSet<Integer> sessionIds = new LinkedHashSet<>();
+        Instant updatedTimestamp = Instant.EPOCH;
 
         for (SessionMessage message : raceControlMessages) {
             try {
                 messages.add(objectMapper.readTree(message.message()));
                 sessionIds.add(message.sessionId());
+                if (message.updatedTimestamp().isAfter(updatedTimestamp)) {
+                    updatedTimestamp = message.updatedTimestamp();
+                }
             } catch (JacksonException e) {
                 LOG.warnf("Error parsing the raw race control message into a Json tree structure. Error: %s",
                         e.getMessage());
@@ -42,6 +47,7 @@ public class RaceControlMessageService {
 
         int sessionId = !sessionIds.isEmpty() ? -1 : sessionIds.getFirst();
         root.put("sessionId", sessionId);
+        root.put("updatedTimestamp", updatedTimestamp.toString());
 
         // If the results set contain more than a single session_id, flag a warning
         if (sessionIds.size() > 1) {
