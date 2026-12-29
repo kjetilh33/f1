@@ -28,6 +28,21 @@
 	--color-secondary-900: #0c4a6e;
 }
 
+@utility debug {
+  /* Outlines the container itself in red */
+  @apply outline-2 -outline-offset-2 outline-red-500;
+
+  /* Outlines direct children (e.g., grid columns or flex items) in blue */
+  & > * {
+    @apply outline-1 -outline-offset-1 outline-blue-500 bg-blue-500/5;
+  }
+
+  /* Outlines grandchildren (e.g., text, buttons, cards) in green */
+  & > * > * {
+    @apply outline-1 -outline-offset-1 outline-emerald-500;
+  }
+}
+
 /* ... */
 @source '../../node_modules/flowbite-svelte/dist';
 @source '../../node_modules/flowbite-svelte-icons/dist';

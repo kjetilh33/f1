@@ -31,7 +31,7 @@
 <div class="mx-auto max-w-7xl px-4 py-4 sm:px-4 lg:px-4">
 	<Tabs tabStyle="underline">
 		<TabItem open title="Race Dashboard">
-			<div class="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-3">
+			<div class="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-3 debug">
 				<div class="lg:col-span-2">
 					<h3 class="mb-3 text-lg font-bold text-gray-200">Live Leaderboard</h3>
 					<TimingTower />
@@ -49,13 +49,13 @@
 		</TabItem>
 
 		<TabItem title="Timing Tower">
-			<div class="mt-4">
+			<div class="mt-4 debug">
 				<TimingTower />
 			</div>
 		</TabItem>
 
 		<TabItem title="Race Control">
-			<div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-4">
+			<div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-4 debug">
 				<div class="md:col-span-3">
 					<RaceMessages />
 				</div>
