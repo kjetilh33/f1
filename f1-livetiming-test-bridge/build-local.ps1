@@ -1,4 +1,4 @@
-$image = "local/fi-live-processor"
+$image = "local/f1-livetiming-test-bridge"
 
 Write-Host "Building $image"
 
